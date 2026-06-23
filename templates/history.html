@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Analysis History | AI Image Detector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="history-bg">
+
+<nav class="navbar">
+  <div class="logo">🧠 AI Detector</div>
+  <div class="nav-links">
+    <a href="/">🏠 Home</a>
+    <a href="/history" class="active">📊 History</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="card wide">
+
+    <div class="history-header">
+      <h1>📊 Analysis History</h1>
+      <button id="clearHistory" class="btn danger">
+        🗑️ Clear History
+      </button>
+      
+    </div>
+
+    <p id="emptyMsg" hidden>No analysis history available.</p>
+<!-- ================= HISTORY INFO SECTION ================= -->
+<div class="history-info">
+
+  <h2>📘 About Analysis History</h2>
+
+  <p>
+    The History module maintains a record of all previously analyzed images.
+    It stores analysis results including verdict, confidence score, metadata
+    findings, and timestamp information.
+  </p>
+
+  <div class="info-grid">
+
+    <div class="info-box">
+      <h3>🖼 Stored Data</h3>
+      <ul>
+        <li>Image Preview</li>
+        <li>Authenticity Verdict</li>
+        <li>Confidence Percentage</li>
+        <li>Analysis Date & Time</li>
+      </ul>
+    </div>
+
+    <div class="info-box">
+      <h3>⚙ System Process</h3>
+      <ul>
+        <li>Image Upload</li>
+        <li>Metadata Extraction</li>
+        <li>Forgery Detection</li>
+        <li>Database Storage</li>
+      </ul>
+    </div>
+
+    <div class="info-box">
+      <h3>🗄 Database Used</h3>
+      <p>
+        This project uses <b>MongoDB</b> for storing
+        image analysis records securely and efficiently.
+      </p>
+    </div>
+
+  </div>
+
+</div>
+    <!-- ✅ GRID CONTAINER -->
+    <div id="historyGrid" class="history-grid">
+      <!-- Cards injected safely -->
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© MCA first semester Project | AI Image Forgery Detection</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+</body>
+</html>

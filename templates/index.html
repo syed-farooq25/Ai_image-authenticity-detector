@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MCA AI Image Forgery Detection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="index-bg">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">🧠 AI Detector</div>
+  <div class="nav-links">
+    <a href="/" class="active">🏠 Home</a>
+    <a href="/history">📊 History</a>
+  </div>
+</nav>
+
+<!-- MAIN SECTION -->
+<section class="hero">
+  <div class="card">
+
+    <h1>AI- Base Image Authenticity Detector</h1>
+    <h2 class="subtitle">
+      MCA Project – Detect AI-Generated & Forged Images using Metadata Analysis
+    </h2>
+
+    <!-- DRAG & DROP -->
+    <div class="upload-box" id="dropZone">
+      <p id="uploadText">📂 Click or Drag & Drop Image Here</p>
+      <img id="preview" hidden>
+    </div>
+
+    <input type="file" id="file" accept="image/*" hidden>
+
+    <!-- ANALYZE BUTTON -->
+    <button id="analyze" class="btn primary" disabled>
+      🔍 Analyze Image
+    </button>
+
+    <!-- LOADER -->
+    <div id="loader" class="loader" hidden>
+      🔄 Analyzing Image...
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" hidden>
+
+      <h2 id="verdict"></h2>
+
+      <div class="bar">
+        <div id="progress">0%</div>
+      </div>
+
+      <p class="confidence">
+        Confidence: <span id="confidence">0</span>%
+      </p>
+
+      <!-- ACTION BUTTONS -->
+      <div class="action-buttons">
+
+        <div class="action-row">
+          <button id="tts" class="btn success">🔊 Listen Result</button>
+          <button id="clearResult" class="btn danger">♻ Clear</button>
+          <a href="/history" class="btn info">📊 View History</a>
+        </div>
+
+        <div class="action-row center">
+          <button id="downloadPdf" class="btn primary">
+            📄 Download Report
+          </button>
+        </div>
+
+      </div>
+
+      <audio id="audio"></audio>
+    </div>
+
+  </div>
+</section>
+<!-- ================= HOW TO USE SECTION ================= -->
+<section class="how-to-use">
+    <h2>📘 How to Use This Project</h2>
+
+    <div class="steps-container">
+
+        <div class="step-box">
+            <h3>Step 1: Upload Image</h3>
+            <p>
+                Click on the <b>Choose File</b> button and select a JPG or PNG image 
+                from your system that you want to analyze.
+            </p>
+        </div>
+
+        <div class="step-box">
+            <h3>Step 2: Analyze Image</h3>
+            <p>
+                Click the <b>Analyze</b> button. The system will check image metadata,
+                validate authenticity, and detect editing traces.
+            </p>
+        </div>
+
+        <div class="step-box">
+            <h3>Step 3: View Results</h3>
+            <p>
+                The result will display:
+                <br>✔ Verdict (Authentic / Forged)
+                <br>✔ Confidence Score
+                <br>✔ Reasons for the result
+            </p>
+        </div>
+
+        <div class="step-box">
+            <h3>Step 4: Listen to Result</h3>
+            <p>
+                Click the <b>Text-to-Speech</b> button to hear the analysis verdict.
+            </p>
+        </div>
+
+        <div class="step-box">
+            <h3>Step 5: Download PDF Report</h3>
+            <p>
+                Click <b>Download Report</b> to generate a professional PDF report
+                of the image analysis.
+            </p>
+        </div>
+
+        <div class="step-box">
+            <h3>Step 6: View History</h3>
+            <p>
+                Navigate to the <b>History</b> page to view previously analyzed images.
+                You can also clear history if required.
+            </p>
+        </div>
+
+    </div>
+</section>
+<footer>
+  <p>© MCA First semester Project | AI Image Forgery Detection</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

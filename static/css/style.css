@@ -1,0 +1,723 @@
+/* =========================
+   GLOBAL
+========================= */
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+.confidence{
+  color: white;
+  font-weight: bold;
+}
+body {
+  margin: 0;                 /* ❌ margin: 30 was invalid */
+  min-height: 100vh;
+  color: #305851;
+}
+
+/* =========================
+   BACKGROUNDS
+========================= */
+.index-bg {
+  background: url("/static/images/back.jfif") no-repeat center center fixed;
+  background-size: cover;
+}
+
+.history-bg {
+  background: url("/static/images/bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  background: #ffffff;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.nav-links a {
+  margin-left: 15px;
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+}
+
+.nav-links a.active {
+  color: #5a2d82;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+  display: flex;
+  justify-content: center;
+  padding: 50px 20px;     /* ✅ FIXED */
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+  width: 720px;
+  max-width: 100%;
+  background: #386268;
+  padding: 35px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  overflow: hidden;       /* 🔒 prevents image overflow */
+}
+
+.card h1 {
+  color: #00ffd5;
+}
+
+.subtitle {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #e0f3f0;
+}
+
+/* =========================
+   UPLOAD BOX (FIXED)
+========================= */
+.upload-box {
+  width: 100%;
+  height: 220px;
+  border: 2px dashed #4CAF50;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;          /* 🔒 CRITICAL */
+  background: #cadbed;
+  cursor: pointer;
+}
+
+.upload-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;       /* ✅ FULL IMAGE */
+}
+
+input[type=file] {
+  display: none;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+  text-decoration: none;
+  color: white;
+}
+
+.primary {
+  background: linear-gradient(to right, #667eea, #764ba2);
+}
+
+.success {
+  background: linear-gradient(to right, #00b09b, #96c93d);
+}
+
+.info {
+  background: linear-gradient(to right, #36d1dc, #5b86e5);
+}
+
+.danger {
+  background: linear-gradient(to right, #ff416c, #ff4b2b);
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* =========================
+   RESULT BAR
+========================= */
+.bar {
+  width: 100%;
+  height: 18px;
+  background: #d3afaf;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+#progress {
+  height: 100%;
+  background: linear-gradient(to right, #00c853, #b2ff59);
+  color: rgb(92, 59, 59);
+  text-align: center;
+  font-size: 12px;
+}
+
+/* =========================
+   TEXT COLORS
+========================= */
+.authentic {
+  color: #27ae60;
+}
+
+.forged {
+  color: #e74c3c;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+/* =========================
+   LOADER
+========================= */
+.loader {
+  margin: 12px 0;
+  font-weight: bold;
+  color: #ff9800;
+}
+
+/* =========================
+   HISTORY PAGE
+========================= */
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.history-card {
+  background: rgba(233, 233, 252, 0.95);
+  border-radius: 18px;
+  padding: 50px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  transition: 0.3s;
+  overflow: hidden;        /* 🔒 */
+}
+
+.history-card:hover {
+  transform: translateY(-8px);
+}
+
+.history-img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;     /* ✅ FIXED */
+  background: #000;
+  border-radius: 12px;
+}
+
+.history-card h3 {
+  margin: 12px 0;
+}
+
+#emptyMsg {
+  font-size: 18px;
+  color: white;
+  margin-top: 30px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  text-align: center;
+  padding: 15px;
+  color: white;
+  font-size: 15px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .card {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .hero {
+    padding: 40px 10px;
+  }
+}
+/* ================= HOW TO USE SECTION ================= */
+
+.how-to-use {
+    margin: 60px auto;
+    padding: 40px;
+    width: 90%;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+}
+
+.how-to-use h2 {
+    margin-bottom: 30px;
+    font-size: 28px;
+    color: #00ffd5;
+}
+
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.step-box {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.step-box:hover {
+    transform: translateY(-5px);
+    background: rgba(0, 255, 213, 0.15);
+}
+
+.step-box h3 {
+    margin-bottom: 10px;
+    color: #00ffd5;
+}
+/***********************
+   HISTORY PAGE WIDTH
+************************/
+.card.wide {
+  width: 100%;
+  max-width: 1600px;       /* Larger width for big screens */
+  margin: 0 auto;
+  padding: 40px;
+}/* =========================
+   HISTORY PAGE LAYOUT FIX
+========================= */
+
+.history-bg .hero {
+  display: block;          /* Remove center flex restriction */
+  padding: 40px 60px;      /* Add proper side spacing */
+}
+/* =========================
+   HISTORY INFO SECTION
+========================= */
+/* =========================
+   GLOBAL
+========================= */
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;                 /* ❌ margin: 30 was invalid */
+  min-height: 100vh;
+  color: #305851;
+}
+
+/* =========================
+   BACKGROUNDS
+========================= */
+.index-bg {
+  background: url("/static/images/back.jfif") no-repeat center center fixed;
+  background-size: cover;
+}
+
+.history-bg {
+  background: url("/static/images/bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  background: #ffffff;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.nav-links a {
+  margin-left: 15px;
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+}
+
+.nav-links a.active {
+  color: #5a2d82;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+  display: flex;
+  justify-content: center;
+  padding: 50px 20px;     /* ✅ FIXED */
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+  width: 720px;
+  max-width: 100%;
+  background: #386268;
+  padding: 35px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  overflow: hidden;       /* 🔒 prevents image overflow */
+}
+
+.card h1 {
+  color: #00ffd5;
+}
+
+.subtitle {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #e0f3f0;
+}
+
+/* =========================
+   UPLOAD BOX (FIXED)
+========================= */
+.upload-box {
+  width: 100%;
+  height: 220px;
+  border: 2px dashed #4CAF50;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;          /* 🔒 CRITICAL */
+  background: #cadbed;
+  cursor: pointer;
+}
+
+.upload-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;       /* ✅ FULL IMAGE */
+}
+
+input[type=file] {
+  display: none;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+  text-decoration: none;
+  color: white;
+}
+
+.primary {
+  background: linear-gradient(to right, #667eea, #764ba2);
+}
+
+.success {
+  background: linear-gradient(to right, #00b09b, #96c93d);
+}
+
+.info {
+  background: linear-gradient(to right, #36d1dc, #5b86e5);
+}
+
+.danger {
+  background: linear-gradient(to right, #ff416c, #ff4b2b);
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* =========================
+   RESULT BAR
+========================= */
+.bar {
+  width: 100%;
+  height: 18px;
+  background: #d3afaf;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+#progress {
+  height: 100%;
+  background: linear-gradient(to right, #00c853, #b2ff59);
+  color: rgb(92, 59, 59);
+  text-align: center;
+  font-size: 12px;
+}
+
+/* =========================
+   TEXT COLORS
+========================= */
+.authentic {
+  color: #27ae60;
+}
+
+.forged {
+  color: #e74c3c;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+/* =========================
+   LOADER
+========================= */
+.loader {
+  margin: 12px 0;
+  font-weight: bold;
+  color: #ff9800;
+}
+
+/* =========================
+   HISTORY PAGE
+========================= */
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.history-card {
+  background: linear-gradient(135deg, #ffffff, #f0f4ff);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  transition: 0.3s ease;
+}
+
+.history-card:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.history-img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;     /* ✅ FIXED */
+  background: #000;
+  border-radius: 12px;
+}
+
+.history-card h3 {
+  margin: 12px 0;
+}
+
+#emptyMsg {
+  font-size: 18px;
+  color: white;
+  margin-top: 30px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  text-align: center;
+  padding: 15px;
+  color: white;
+  font-size: 15px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .card {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .hero {
+    padding: 40px 10px;
+  }
+}
+/* ================= HOW TO USE SECTION ================= */
+
+.how-to-use {
+    margin: 60px auto;
+    padding: 40px;
+    width: 90%;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+}
+
+.how-to-use h2 {
+    margin-bottom: 30px;
+    font-size: 28px;
+    color: #00ffd5;
+}
+
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.step-box {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.step-box:hover {
+    transform: translateY(-5px);
+    background: rgba(0, 255, 213, 0.15);
+}
+
+.step-box h3 {
+    margin-bottom: 10px;
+    color: #00ffd5;
+}
+/***********************
+   HISTORY PAGE WIDTH
+************************/
+.card.wide {
+  width: 100%;
+  max-width: 1500px;   
+     /* Larger width for big screens */
+  margin: 0 auto;
+  padding: 40px;
+}/* =========================
+   HISTORY PAGE LAYOUT FIX
+========================= */
+
+.history-bg .hero {
+  display: block;          /* Remove center flex restriction */
+  padding: 40px 60px;      /* Add proper side spacing */
+}
+/* =========================
+   HISTORY INFO SECTION
+========================= */
+/* =========================
+   HISTORY INFO ENHANCED
+========================= */
+
+.history-info {
+  background: linear-gradient(135deg, #ffffff, #f4f6ff);
+  padding: 35px;
+  border-radius: 20px;
+  margin-bottom: 40px;
+  box-shadow: 0 20px 45px rgba(160, 102, 102, 0.15);
+}
+
+.history-info h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #5a2d82;
+}
+
+.history-info > p {
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: black;
+  line-height: 1.7;
+}
+
+/* Info Grid Layout */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.info-box {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 15px;
+  border-left: 5px solid #764ba2;
+  transition: 0.3s ease;
+}
+
+.info-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px #00ffd5;
+}
+
+.info-box h3 {
+  margin-bottom: 12px;
+  font-size: 17px;
+  color: #386268;
+}
+
+.info-box ul {
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.info-box li {
+  margin-bottom: 6px;
+}
+.verdict-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  color: white;
+}
+
+.badge-authentic {
+  background: #27ae60;
+}
+
+.badge-forged {
+  background: #e74c3c;
+}
